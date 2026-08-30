@@ -99,6 +99,10 @@ class FortyGuardClient:
         result = self._poll_status(activity_id)
         tiles = self._extract_tiles(result.get("map_data", {}))
 
+        print(f"[FortyGuardClient] DEBUG: got {len(tiles)} tiles. "
+        f"Temp range: min={min((t[2] for t in tiles), default='N/A')}, "
+        f"max={max((t[2] for t in tiles), default='N/A')}")
+
         out = {}
         for lat, lon in node_latlons:
             temp = self._nearest_tile_temp(lat, lon, tiles)
