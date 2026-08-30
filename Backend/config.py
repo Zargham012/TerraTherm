@@ -64,7 +64,7 @@ USE_REAL_OSM = False
 # Real satellite tile data tends to have smaller temperature differences
 # between nearby tiles than our mock data did, so this needs to be
 # fairly high for the coolest-route effect to be visible on real data.
-HEAT_WEIGHT = 150000.0
+HEAT_WEIGHT = 5000.0
 
 # ----------------------------------------------------------------
 # 5) HEATMAP DATA RECENCY
