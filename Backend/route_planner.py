@@ -37,20 +37,25 @@ def annotate_temperatures(G, client, sample_every: int = 1):
 
     return G
 
-
 def compute_cool_costs(G, heat_weight: float = 15.0):
     """
     heat_weight controls how strongly heat is penalized relative to distance.
     Higher heat_weight = the planner is willing to walk further to stay cooler.
+
+    Temperatures are min-max normalized across the whole graph so that even
+    small real-world temperature differences (e.g. 39.6C vs 39.7C) still
+    produce a clear, visible route preference.
     """
+    all_temps = [G.nodes[n].get("temp_c", 30) for n in G.nodes]
+    min_t, max_t = min(all_temps), max(all_temps)
+    temp_range = max_t - min_t if max_t > min_t else 1.0
+
     for u, v, data in G.edges(data=True):
         length_m = data.get("length", 1.0)
         avg_temp = (G.nodes[u].get("temp_c", 30) + G.nodes[v].get("temp_c", 30)) / 2
-        # normalize temperature above a comfortable baseline (28C) into a penalty
-        heat_penalty = max(0.0, avg_temp - 28.0) * heat_weight
+        normalized_heat = (avg_temp - min_t) / temp_range  # always 0.0 to 1.0
+        heat_penalty = normalized_heat * heat_weight
         data["cool_cost"] = length_m + heat_penalty * (length_m / 50.0)
-        # penalty scales with segment length so a long hot street is
-        # penalized more than a short hot street
     return G
 
 
