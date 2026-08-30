@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+networkx
+requests
+matplotlib
+
+# Optional — only needed if you switch USE_REAL_OSM=true in main.py
+# to use real OpenStreetMap street networks instead of the synthetic grid
+osmnx
